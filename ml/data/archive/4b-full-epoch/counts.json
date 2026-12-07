@@ -1,0 +1,29 @@
+{
+  "train": {
+    "samples": 624,
+    "groups": {
+      "cross": 120,
+      "pc": 96,
+      "recovery": 168,
+      "android": 240
+    }
+  },
+  "validation": {
+    "samples": 60,
+    "groups": {
+      "cross": 24,
+      "recovery": 18,
+      "pc": 6,
+      "android": 12
+    }
+  },
+  "test": {
+    "samples": 75,
+    "groups": {
+      "android": 20,
+      "pc": 5,
+      "recovery": 40,
+      "cross": 10
+    }
+  }
+}

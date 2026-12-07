@@ -1,0 +1,2 @@
+9ba46579e1f12c77c8318bbcbacf34811730544baa4edf4754e71850f8f3d5f2  NexusRoom-Windows-x64-1.0.0.exe
+8ed218518db79f2f92ba3b8bfd4127d39cd2d5a7e0a4fdf18b8fefd4483c4c9f  NexusRoom-Android-1.0.0.apk

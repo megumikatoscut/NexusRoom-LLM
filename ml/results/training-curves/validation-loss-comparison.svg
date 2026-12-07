@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<title>验证集损失变化</title>
+<desc>4B 和 9B 四次训练中的验证损失。横轴为训练轮次比例，纵轴为 eval loss。</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Arial,"Noto Sans CJK SC",sans-serif;fill:#263445}.axis{stroke:#64748b;stroke-width:1}.grid{stroke:#e2e8f0;stroke-width:1}.label{font-size:14px}.title{font-size:24px;font-weight:700}.subtitle{font-size:14px;fill:#526174}.legend{font-size:14px}</style>
+<text x="90" y="48" class="title">验证集损失变化</text>
+<text x="90" y="76" class="subtitle">横轴为 epoch 进度，纵轴为 eval loss。数据直接读取训练器日志。</text>
+<line x1="90" y1="615.0" x2="970" y2="615.0" class="grid"/>
+<text x="76" y="620.0" text-anchor="end" class="label">0.45</text>
+<line x1="90" y1="543.6" x2="970" y2="543.6" class="grid"/>
+<text x="76" y="548.6" text-anchor="end" class="label">0.50</text>
+<line x1="90" y1="472.1" x2="970" y2="472.1" class="grid"/>
+<text x="76" y="477.1" text-anchor="end" class="label">0.55</text>
+<line x1="90" y1="400.7" x2="970" y2="400.7" class="grid"/>
+<text x="76" y="405.7" text-anchor="end" class="label">0.60</text>
+<line x1="90" y1="329.3" x2="970" y2="329.3" class="grid"/>
+<text x="76" y="334.3" text-anchor="end" class="label">0.65</text>
+<line x1="90" y1="257.9" x2="970" y2="257.9" class="grid"/>
+<text x="76" y="262.9" text-anchor="end" class="label">0.70</text>
+<line x1="90" y1="186.4" x2="970" y2="186.4" class="grid"/>
+<text x="76" y="191.4" text-anchor="end" class="label">0.75</text>
+<line x1="90" y1="115.0" x2="970" y2="115.0" class="grid"/>
+<text x="76" y="120.0" text-anchor="end" class="label">0.80</text>
+<line x1="90.0" y1="115" x2="90.0" y2="615" class="grid"/>
+<text x="90.0" y="643" text-anchor="middle" class="label">0.0</text>
+<line x1="266.0" y1="115" x2="266.0" y2="615" class="grid"/>
+<text x="266.0" y="643" text-anchor="middle" class="label">0.2</text>
+<line x1="442.0" y1="115" x2="442.0" y2="615" class="grid"/>
+<text x="442.0" y="643" text-anchor="middle" class="label">0.4</text>
+<line x1="618.0" y1="115" x2="618.0" y2="615" class="grid"/>
+<text x="618.0" y="643" text-anchor="middle" class="label">0.6</text>
+<line x1="794.0" y1="115" x2="794.0" y2="615" class="grid"/>
+<text x="794.0" y="643" text-anchor="middle" class="label">0.8</text>
+<line x1="970.0" y1="115" x2="970.0" y2="615" class="grid"/>
+<text x="970.0" y="643" text-anchor="middle" class="label">1.0</text>
+<line x1="90" y1="615" x2="970" y2="615" class="axis"/>
+<line x1="90" y1="115" x2="90" y2="615" class="axis"/>
+<text x="530.0" y="670" text-anchor="middle" class="label">Epoch 进度</text>
+<text transform="translate(28 365.0) rotate(-90)" text-anchor="middle" class="label">验证损失 eval loss</text>
+<path d="M202.8,526.6 L315.6,436.8 L428.5,417.8 L541.3,393.4 L654.1,302.4 L766.9,271.9 L879.7,268.9 L970.0,268.7" fill="none" stroke="#1677b8" stroke-width="3"/>
+<circle cx="202.8" cy="526.6" r="5" fill="#1677b8"/>
+<title>4B 完整轮次，step 40，eval loss 0.5119</title>
+<circle cx="315.6" cy="436.8" r="5" fill="#1677b8"/>
+<title>4B 完整轮次，step 80，eval loss 0.5747</title>
+<circle cx="428.5" cy="417.8" r="5" fill="#1677b8"/>
+<title>4B 完整轮次，step 120，eval loss 0.5880</title>
+<circle cx="541.3" cy="393.4" r="5" fill="#1677b8"/>
+<title>4B 完整轮次，step 160，eval loss 0.6051</title>
+<circle cx="654.1" cy="302.4" r="5" fill="#1677b8"/>
+<title>4B 完整轮次，step 200，eval loss 0.6688</title>
+<circle cx="766.9" cy="271.9" r="5" fill="#1677b8"/>
+<title>4B 完整轮次，step 240，eval loss 0.6902</title>
+<circle cx="879.7" cy="268.9" r="5" fill="#1677b8"/>
+<title>4B 完整轮次，step 280，eval loss 0.6923</title>
+<circle cx="970.0" cy="268.7" r="5" fill="#1677b8"/>
+<title>4B 完整轮次，step 312，eval loss 0.6924</title>
+<line x1="1010" y1="145" x2="1050" y2="145" stroke="#1677b8" stroke-width="4"/>
+<text x="1062" y="150" class="legend">4B 完整轮次</text>
+<path d="M176.9,462.7 L263.8,490.1 L350.7,368.3 L437.7,225.9 L524.6,291.6 L611.5,181.5 L698.4,249.3 L785.3,223.0 L872.2,220.0 L959.1,218.9 L970.0,218.4" fill="none" stroke="#54a7d8" stroke-width="3"/>
+<circle cx="176.9" cy="462.7" r="5" fill="#54a7d8"/>
+<title>4B 扩展试训，step 40，eval loss 0.5566</title>
+<circle cx="263.8" cy="490.1" r="5" fill="#54a7d8"/>
+<title>4B 扩展试训，step 80，eval loss 0.5374</title>
+<circle cx="350.7" cy="368.3" r="5" fill="#54a7d8"/>
+<title>4B 扩展试训，step 120，eval loss 0.6227</title>
+<circle cx="437.7" cy="225.9" r="5" fill="#54a7d8"/>
+<title>4B 扩展试训，step 160，eval loss 0.7224</title>
+<circle cx="524.6" cy="291.6" r="5" fill="#54a7d8"/>
+<title>4B 扩展试训，step 200，eval loss 0.6763</title>
+<circle cx="611.5" cy="181.5" r="5" fill="#54a7d8"/>
+<title>4B 扩展试训，step 240，eval loss 0.7534</title>
+<circle cx="698.4" cy="249.3" r="5" fill="#54a7d8"/>
+<title>4B 扩展试训，step 280，eval loss 0.7060</title>
+<circle cx="785.3" cy="223.0" r="5" fill="#54a7d8"/>
+<title>4B 扩展试训，step 320，eval loss 0.7244</title>
+<circle cx="872.2" cy="220.0" r="5" fill="#54a7d8"/>
+<title>4B 扩展试训，step 360，eval loss 0.7265</title>
+<circle cx="959.1" cy="218.9" r="5" fill="#54a7d8"/>
+<title>4B 扩展试训，step 400，eval loss 0.7272</title>
+<circle cx="970.0" cy="218.4" r="5" fill="#54a7d8"/>
+<title>4B 扩展试训，step 405，eval loss 0.7276</title>
+<line x1="1010" y1="183" x2="1050" y2="183" stroke="#54a7d8" stroke-width="4"/>
+<text x="1062" y="188" class="legend">4B 扩展试训</text>
+<path d="M259.5,318.6 L429.0,374.9 L598.4,246.7 L767.9,254.3 L937.4,244.5 L970.0,244.3" fill="none" stroke="#e08736" stroke-width="3"/>
+<circle cx="259.5" cy="318.6" r="5" fill="#e08736"/>
+<title>9B 首轮，step 39，eval loss 0.6574</title>
+<circle cx="429.0" cy="374.9" r="5" fill="#e08736"/>
+<title>9B 首轮，step 78，eval loss 0.6181</title>
+<circle cx="598.4" cy="246.7" r="5" fill="#e08736"/>
+<title>9B 首轮，step 117，eval loss 0.7078</title>
+<circle cx="767.9" cy="254.3" r="5" fill="#e08736"/>
+<title>9B 首轮，step 156，eval loss 0.7025</title>
+<circle cx="937.4" cy="244.5" r="5" fill="#e08736"/>
+<title>9B 首轮，step 195，eval loss 0.7093</title>
+<circle cx="970.0" cy="244.3" r="5" fill="#e08736"/>
+<title>9B 首轮，step 203，eval loss 0.7095</title>
+<line x1="1010" y1="221" x2="1050" y2="221" stroke="#e08736" stroke-width="4"/>
+<text x="1062" y="226" class="legend">9B 首轮</text>
+<path d="M237.6,306.2 L385.2,325.8 L532.8,291.6 L680.5,280.0 L828.1,272.8 L970.0,273.6" fill="none" stroke="#b74442" stroke-width="3"/>
+<circle cx="237.6" cy="306.2" r="5" fill="#b74442"/>
+<title>9B 跨设备扩展，step 39，eval loss 0.6662</title>
+<circle cx="385.2" cy="325.8" r="5" fill="#b74442"/>
+<title>9B 跨设备扩展，step 78，eval loss 0.6524</title>
+<circle cx="532.8" cy="291.6" r="5" fill="#b74442"/>
+<title>9B 跨设备扩展，step 117，eval loss 0.6764</title>
+<circle cx="680.5" cy="280.0" r="5" fill="#b74442"/>
+<title>9B 跨设备扩展，step 156，eval loss 0.6845</title>
+<circle cx="828.1" cy="272.8" r="5" fill="#b74442"/>
+<title>9B 跨设备扩展，step 195，eval loss 0.6895</title>
+<circle cx="970.0" cy="273.6" r="5" fill="#b74442"/>
+<title>9B 跨设备扩展，step 233，eval loss 0.6890</title>
+<line x1="1010" y1="259" x2="1050" y2="259" stroke="#b74442" stroke-width="4"/>
+<text x="1062" y="264" class="legend">9B 跨设备扩展</text>
+<text x="1010" y="330" class="subtitle">4B 完整轮次最低点在 step 40。</text>
+<text x="1010" y="355" class="subtitle">9B 扩展最低点在 step 78。</text>
+<text x="1010" y="390" class="subtitle">其后验证损失回升，反映训练与</text>
+<text x="1010" y="412" class="subtitle">泛化表现存在差距。</text>
+</svg>

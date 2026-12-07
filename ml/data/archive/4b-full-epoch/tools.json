@@ -1,0 +1,1164 @@
+{
+  "pc": {
+    "list_room_devices": {
+      "type": "function",
+      "function": {
+        "name": "list_room_devices",
+        "description": "List this Windows PC and Android phones in the current NexusRoom room, with deviceId, name, model, communicationOnline, busy, and file/Agent permissions. selfId is this Windows PC. Use exact deviceId to disambiguate duplicate device names or models.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "send_file_to_phone": {
+      "type": "function",
+      "function": {
+        "name": "send_file_to_phone",
+        "description": "Send a Windows file directly to an Android phone through this NexusRoom room's file transfer. Pass the user-provided file path directly; relative paths resolve against the PC working directory. The Host validates existence, file type, size and read access, so a send-only request requires no shell, read, glob or metadata pre-check. deviceId is optional only when exactly one phone is connected; use list_room_devices when phone selection is needed. The Host imports the bytes and returns success only after the phone saves the file in Download/NexusRoom and acknowledges its matching SHA-256. Request mode asks for approval of this exact file and phone. Use this tool whenever the user asks to send a PC file to their phone.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "File path, such as ./test.txt. Relative paths use the PC working directory."
+            },
+            "deviceId": {
+              "type": "string",
+              "description": "Exact phone deviceId from list_room_devices; required when several phones are connected."
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "arrange_communication": {
+      "type": "function",
+      "function": {
+        "name": "arrange_communication",
+        "description": "Arrange a NexusRoom private audio call or public/private video meeting as this Windows PC. For call, provide action=call and targetId. For meeting, provide action=meeting, title, visibility=public/private, and optional inviteeIds. IDs or exact device names/models are accepted; ambiguous names are rejected. Query list_room_devices when needed. This tool sends requests and invitations, never accepts on behalf of another device and never turns on the microphone, camera or screen capture. The user must enable audio in NexusRoom after the request is sent; the recipient must explicitly accept. Report that requests were sent, not that anyone accepted or that media is connected. Request mode requires approval.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "call",
+                "meeting"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "description": "Call recipient exact deviceId or unique exact name/model."
+            },
+            "title": {
+              "type": "string",
+              "description": "Meeting title, at most 80 characters."
+            },
+            "visibility": {
+              "type": "string",
+              "enum": [
+                "public",
+                "private"
+              ],
+              "description": "Meeting visibility; defaults to private."
+            },
+            "inviteeIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 32,
+              "description": "Meeting invitation targets: exact IDs or unique exact names/models."
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "glob": {
+      "type": "function",
+      "function": {
+        "name": "glob",
+        "description": "Find files, not directories, whose paths match a glob pattern, including hidden and ignored files. Returns up to 100 paths in modification-time order; a larger result keeps the first paths and reports where the complete list was saved.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "pattern": {
+              "type": "string",
+              "description": "Glob pattern to match file paths against (e.g. \"**/*.ts\", \"src/**/*.test.js\"). A pattern with no \"/\" matches the basename at any depth, so \"*\" and \"*.ts\" both search the whole tree; include a separator to anchor the depth."
+            },
+            "path": {
+              "type": "string",
+              "description": "Directory to search in. Defaults to the session workspace; a relative path resolves against it."
+            }
+          },
+          "required": [
+            "pattern"
+          ]
+        }
+      }
+    },
+    "grep": {
+      "type": "function",
+      "function": {
+        "name": "grep",
+        "description": "Search file contents with a ripgrep regular expression. Returns matching lines with line numbers, grouped by file. Returns up to 250 matches; a larger result reports where the complete match list was saved.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "pattern": {
+              "type": "string",
+              "description": "Regular expression to search for (ripgrep syntax)."
+            },
+            "path": {
+              "type": "string",
+              "description": "File or directory to search. Defaults to the session workspace; a relative path resolves against it."
+            },
+            "include": {
+              "type": "string",
+              "description": "One glob filter for which files to search (e.g. \"*.ts\", \"*.{js,jsx}\"). Not a list; negation is not supported."
+            }
+          },
+          "required": [
+            "pattern"
+          ]
+        }
+      }
+    },
+    "read": {
+      "type": "function",
+      "function": {
+        "name": "read",
+        "description": "Read a UTF-8 text file and return line-numbered content.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "file_path": {
+              "type": "string",
+              "description": "Path to read, resolved by the filesystem backend."
+            },
+            "offset": {
+              "type": "number",
+              "description": "1-based first line to return. Defaults to 1."
+            },
+            "limit": {
+              "type": "number",
+              "description": "Maximum number of lines to return. Defaults to 2000."
+            }
+          },
+          "required": [
+            "file_path"
+          ]
+        }
+      }
+    },
+    "read_image": {
+      "type": "function",
+      "function": {
+        "name": "read_image",
+        "description": "Read a PNG/JPEG/WebP/GIF file and return the image itself. Large images are downscaled automatically; do not install image libraries or create thumbnails to inspect an image.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "file_path": {
+              "type": "string",
+              "description": "Path to the image file, resolved by the filesystem backend."
+            }
+          },
+          "required": [
+            "file_path"
+          ]
+        }
+      }
+    }
+  },
+  "android": {
+    "get_device_info": {
+      "type": "function",
+      "function": {
+        "name": "get_device_info",
+        "description": "Read basic phone, battery and storage information.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "list_room_devices": {
+      "type": "function",
+      "function": {
+        "name": "list_room_devices",
+        "description": "List this room's Android and Windows devices, including exact IDs, names, models, communication online status and availability. Use before arranging calls or meetings. A duplicate name or model is ambiguous; use an exact ID after asking the user to identify the device.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "arrange_communication": {
+      "type": "function",
+      "function": {
+        "name": "arrange_communication",
+        "description": "Arrange a room communication from THIS phone: action=call sends a private audio-call request to targetId; action=meeting creates a public or private video meeting and invites inviteeIds. IDs can be exact device IDs or unique exact room device names/models. The other devices must accept. Never accepts for others or enables microphone, camera or screen sharing. Return the actual request/meeting result, never claim that a request was already accepted. A call accepts only action and targetId; meeting-only parameters are invalid for a call.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "description": "call or meeting",
+              "enum": [
+                "call",
+                "meeting"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "description": "For call: target ID or unique exact name/model"
+            },
+            "title": {
+              "type": "string",
+              "description": "Optional meeting title, up to 80 characters, defaults to NexusRoom 会议"
+            },
+            "visibility": {
+              "type": "string",
+              "description": "Meeting visibility, defaults to private",
+              "enum": [
+                "private",
+                "public"
+              ]
+            },
+            "inviteeIds": {
+              "type": "array",
+              "description": "For meeting: device IDs or unique exact names/models, maximum 32",
+              "items": {
+                "type": "string",
+                "description": "Device ID or exact name/model"
+              },
+              "maxItems": 32
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "list_apps": {
+      "type": "function",
+      "function": {
+        "name": "list_apps",
+        "description": "List launchable apps and their package names.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Optional app name filter"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "open_app_by_name": {
+      "type": "function",
+      "function": {
+        "name": "open_app_by_name",
+        "description": "Open an installed app by display name or exact package name.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "App display name or package"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "open_settings_page": {
+      "type": "function",
+      "function": {
+        "name": "open_settings_page",
+        "description": "Open an allowed Android settings page: settings, wifi, bluetooth, app_details, accessibility, all_files_access, usage_access, notification_access.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "type": "string",
+              "description": "Settings page"
+            },
+            "packageName": {
+              "type": "string",
+              "description": "Package for app_details"
+            }
+          },
+          "required": [
+            "page"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "open_url": {
+      "type": "function",
+      "function": {
+        "name": "open_url",
+        "description": "Open an HTTP or HTTPS URL in the user's browser.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Web URL"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "screenshot": {
+      "type": "function",
+      "function": {
+        "name": "screenshot",
+        "description": "Capture the current Android display for a vision-capable model. Requires screen and accessibility permission. If Android returns a black frame, an already-consented same-room screen share may provide a fallback; secure windows may still be unavailable.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "clipboard_get": {
+      "type": "function",
+      "function": {
+        "name": "clipboard_get",
+        "description": "Read the current Android system clipboard text when Android permits access.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "clipboard_set": {
+      "type": "function",
+      "function": {
+        "name": "clipboard_set",
+        "description": "Set the Android system clipboard to text.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "Text, maximum 65536 characters"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "get_page_info": {
+      "type": "function",
+      "function": {
+        "name": "get_page_info",
+        "description": "Read visible application and overlay windows with resource IDs, element indexes, focused state and text-input candidates. Some apps do not label their composer editable; the text tools also inspect Android input focus. Password text is excluded.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "click_element": {
+      "type": "function",
+      "function": {
+        "name": "click_element",
+        "description": "Click one freshly matched accessibility element. Specify text, resourceId or description; use index only to disambiguate from the latest get_page_info snapshot.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "Exact visible text"
+            },
+            "resourceId": {
+              "type": "string",
+              "description": "Resource ID"
+            },
+            "description": {
+              "type": "string",
+              "description": "Exact content description"
+            },
+            "className": {
+              "type": "string",
+              "description": "Optional class"
+            },
+            "index": {
+              "type": "integer",
+              "description": "Index from latest page snapshot"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "set_input_text": {
+      "type": "function",
+      "function": {
+        "name": "set_input_text",
+        "description": "Replace text in the current non-password input. Checks focused fields across application windows and Android's active input connection; if exactly one visible text field is available it can focus that field. For multiple fields, first select the intended one.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "Text to enter"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "append_text": {
+      "type": "function",
+      "function": {
+        "name": "append_text",
+        "description": "Insert text at the current caret in a non-password input. Checks application windows and Android's active input connection; select the intended field first when several are visible.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "Text to append"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "clear_text": {
+      "type": "function",
+      "function": {
+        "name": "clear_text",
+        "description": "Clear the focused non-password input field.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "press_key": {
+      "type": "function",
+      "function": {
+        "name": "press_key",
+        "description": "Press a safe text editing key such as Enter, Backspace, Delete, ArrowLeft or ArrowRight.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "description": "Enter, Backspace, Delete, ArrowLeft, ArrowRight, Home or End"
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "back": {
+      "type": "function",
+      "function": {
+        "name": "back",
+        "description": "Go back in Android.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "home": {
+      "type": "function",
+      "function": {
+        "name": "home",
+        "description": "Go to Android home screen.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "recent": {
+      "type": "function",
+      "function": {
+        "name": "recent",
+        "description": "Open recent apps.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "scroll": {
+      "type": "function",
+      "function": {
+        "name": "scroll",
+        "description": "Scroll current page vertically.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "direction": {
+              "type": "string",
+              "description": "down or up"
+            }
+          },
+          "required": [
+            "direction"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "tap": {
+      "type": "function",
+      "function": {
+        "name": "tap",
+        "description": "Fallback: tap normalized screen coordinates (0 to 1). Prefer click_element.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number",
+              "description": "Horizontal fraction"
+            },
+            "y": {
+              "type": "number",
+              "description": "Vertical fraction"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "swipe": {
+      "type": "function",
+      "function": {
+        "name": "swipe",
+        "description": "Fallback: swipe normalized coordinates (0 to 1).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number",
+              "description": "Start x"
+            },
+            "y": {
+              "type": "number",
+              "description": "Start y"
+            },
+            "endX": {
+              "type": "number",
+              "description": "End x"
+            },
+            "endY": {
+              "type": "number",
+              "description": "End y"
+            },
+            "duration": {
+              "type": "integer",
+              "description": "Milliseconds"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "endX",
+            "endY"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "get_app_usage_time": {
+      "type": "function",
+      "function": {
+        "name": "get_app_usage_time",
+        "description": "Read Android daily app foreground aggregates overlapping the requested time range, with Usage Access enabled. Daily buckets may include time outside the requested range; use coveredStartTime and coveredEndTime to see their actual bounds.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "startTime": {
+              "type": "integer",
+              "description": "Unix milliseconds"
+            },
+            "endTime": {
+              "type": "integer",
+              "description": "Unix milliseconds"
+            },
+            "packageName": {
+              "type": "string",
+              "description": "Optional app package"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "get_notifications": {
+      "type": "function",
+      "function": {
+        "name": "get_notifications",
+        "description": "Read currently active notifications with Notification Access enabled. Removed notifications are not retained.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Optional title/text filter"
+            },
+            "packageName": {
+              "type": "string",
+              "description": "Optional app package"
+            },
+            "sinceTime": {
+              "type": "integer",
+              "description": "Unix milliseconds"
+            },
+            "untilTime": {
+              "type": "integer",
+              "description": "Unix milliseconds"
+            },
+            "includeOngoing": {
+              "type": "boolean",
+              "description": "Include persistent notifications"
+            },
+            "category": {
+              "type": "string",
+              "description": "Optional Android notification category"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "list_phone_files": {
+      "type": "function",
+      "function": {
+        "name": "list_phone_files",
+        "description": "List phone files, optionally restricted by path, name or extension. Returns opaque file IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Optional relative folder path"
+            },
+            "query": {
+              "type": "string",
+              "description": "Optional file name fragment"
+            },
+            "type": {
+              "type": "string",
+              "description": "Optional extension such as pdf"
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Maximum 1 to 50"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "find_photos": {
+      "type": "function",
+      "function": {
+        "name": "find_photos",
+        "description": "Find photos by file name, newest first. Requires full photo access.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Optional name fragment"
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Maximum 1 to 20"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "list_photos": {
+      "type": "function",
+      "function": {
+        "name": "list_photos",
+        "description": "List the newest photos, optionally filtered by file name. Requires full photo access.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Optional name fragment"
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Maximum 1 to 20"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "decode_recent_qr": {
+      "type": "function",
+      "function": {
+        "name": "decode_recent_qr",
+        "description": "Decode the newest photo's QR code locally without uploading the image to the model.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "find_phone_files": {
+      "type": "function",
+      "function": {
+        "name": "find_phone_files",
+        "description": "Find phone files by name and return opaque file IDs. Requires Android All Files Access.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "File name fragment"
+            },
+            "type": {
+              "type": "string",
+              "description": "Optional extension such as pdf"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "get_file_info": {
+      "type": "function",
+      "function": {
+        "name": "get_file_info",
+        "description": "Get metadata for an opaque file ID from find_phone_files.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "fileId": {
+              "type": "string",
+              "description": "Opaque file ID"
+            }
+          },
+          "required": [
+            "fileId"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "read_phone_file": {
+      "type": "function",
+      "function": {
+        "name": "read_phone_file",
+        "description": "Read a small UTF-8 text segment from an opaque file ID.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "fileId": {
+              "type": "string",
+              "description": "Opaque file ID"
+            },
+            "offset": {
+              "type": "integer",
+              "description": "Byte offset 0 or greater"
+            }
+          },
+          "required": [
+            "fileId"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "open_file": {
+      "type": "function",
+      "function": {
+        "name": "open_file",
+        "description": "Open a file with an installed viewer; opening is not proof it was read.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "fileId": {
+              "type": "string",
+              "description": "Opaque file ID"
+            }
+          },
+          "required": [
+            "fileId"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "share_file": {
+      "type": "function",
+      "function": {
+        "name": "share_file",
+        "description": "Open Android share sheet for a file; this does not confirm sending.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "fileId": {
+              "type": "string",
+              "description": "Opaque file ID"
+            }
+          },
+          "required": [
+            "fileId"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "send_file_to_pc": {
+      "type": "function",
+      "function": {
+        "name": "send_file_to_pc",
+        "description": "Upload a file into this room's Windows file library and verify server receipt.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "fileId": {
+              "type": "string",
+              "description": "Opaque file ID"
+            }
+          },
+          "required": [
+            "fileId"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "list_files": {
+      "type": "function",
+      "function": {
+        "name": "list_files",
+        "description": "List Windows files already imported into this room's file library and available for this phone. Returns file IDs for send_file; this does not browse arbitrary Windows folders. Optionally search file names.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Optional file name fragment, up to 100 characters"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "send_file": {
+      "type": "function",
+      "function": {
+        "name": "send_file",
+        "description": "Deliver one Windows room-library file returned by list_files to this phone and verify its receipt.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "fileId": {
+              "type": "string",
+              "description": "File ID returned by list_files"
+            }
+          },
+          "required": [
+            "fileId"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "compose_email": {
+      "type": "function",
+      "function": {
+        "name": "compose_email",
+        "description": "Open an email composer addressed to a recipient. Set send=true only when the user explicitly asked to send; the tool verifies the visible recipient, subject and body before clicking the mail app's send control.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "to": {
+              "type": "string",
+              "description": "Email recipient"
+            },
+            "subject": {
+              "type": "string",
+              "description": "Subject"
+            },
+            "body": {
+              "type": "string",
+              "description": "Message body"
+            },
+            "send": {
+              "type": "boolean",
+              "description": "Send after verifying the visible composer; requires explicit user intent"
+            }
+          },
+          "required": [
+            "to",
+            "subject",
+            "body"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "send_qr_link_email": {
+      "type": "function",
+      "function": {
+        "name": "send_qr_link_email",
+        "description": "Decode the newest photo QR locally and prepare an email with the HTTP(S) URL. Set openUrl=true to open the URL first. Set send=true only when the user explicitly asked to send; the tool verifies the visible recipient, subject and body before clicking the mail app's send control.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "to": {
+              "type": "string",
+              "description": "Email recipient"
+            },
+            "subject": {
+              "type": "string",
+              "description": "Optional subject"
+            },
+            "bodyPrefix": {
+              "type": "string",
+              "description": "Optional text before the URL"
+            },
+            "openUrl": {
+              "type": "boolean",
+              "description": "Open the decoded URL before composing"
+            },
+            "send": {
+              "type": "boolean",
+              "description": "Send after verifying the visible composer; requires explicit user intent"
+            }
+          },
+          "required": [
+            "to"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "external": {
+    "pc_info": {
+      "type": "function",
+      "function": {
+        "name": "pc_info",
+        "description": "查看 Windows 主机信息与本房间授权目录列表。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "pc_list_files": {
+      "type": "function",
+      "function": {
+        "name": "pc_list_files",
+        "description": "浏览电脑已授权目录，返回文件和子目录句柄。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "folderId": {
+              "type": "string",
+              "description": "pc_info 的 folderId"
+            },
+            "directoryId": {
+              "type": "string",
+              "description": "子目录句柄，可省略"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "pc_send_file": {
+      "type": "function",
+      "function": {
+        "name": "pc_send_file",
+        "description": "将授权目录中的电脑文件发送到当前手机。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "fileId": {
+              "type": "string",
+              "description": "pc_list_files 的 fileId"
+            }
+          },
+          "required": [
+            "fileId"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "pc_screenshot": {
+      "type": "function",
+      "function": {
+        "name": "pc_screenshot",
+        "description": "取得用户允许操作的 Windows 桌面截图，请求模式下需要本机确认。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "pc_click": {
+      "type": "function",
+      "function": {
+        "name": "pc_click",
+        "description": "点击 Windows 桌面，坐标归一化 0..1。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number",
+              "description": "x"
+            },
+            "y": {
+              "type": "number",
+              "description": "y"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "pc_text": {
+      "type": "function",
+      "function": {
+        "name": "pc_text",
+        "description": "向 Windows 当前焦点输入文字。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "文本"
+            },
+            "windowId": {
+              "type": "string",
+              "description": "pc_info 的目标 windowId"
+            }
+          },
+          "required": [
+            "text",
+            "windowId"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "pc_key": {
+      "type": "function",
+      "function": {
+        "name": "pc_key",
+        "description": "Windows 按键：Enter/Tab/Escape/Backspace/ArrowUp/ArrowDown/ArrowLeft/ArrowRight。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "description": "按键"
+            },
+            "windowId": {
+              "type": "string",
+              "description": "pc_info 的目标 windowId"
+            }
+          },
+          "required": [
+            "key",
+            "windowId"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}

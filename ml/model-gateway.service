@@ -1,0 +1,22 @@
+[Unit]
+Description=NexusRoom Qwen3.5 model gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nexusroom
+WorkingDirectory=/opt/nexusroom-ml
+EnvironmentFile=/opt/nexusroom-ml/service/gateway.env
+Environment=HF_HUB_OFFLINE=1
+Environment=TOKENIZERS_PARALLELISM=false
+Environment=CUDA_VISIBLE_DEVICES=0
+ExecStart=/opt/nexusroom-ml/train-env/bin/python -u /opt/nexusroom-ml/ml/serve.py --base /opt/nexusroom-ml/models/Qwen3.5-9B --adapter /opt/nexusroom-ml/runs/9b-cross-expanded-v3 --model-id nexusroom-qwen3.5-9b-cross --port 18123 --context 65536
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGINT
+TimeoutStopSec=30
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
