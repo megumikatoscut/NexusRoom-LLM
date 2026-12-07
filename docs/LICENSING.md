@@ -10,7 +10,7 @@ The pinned Harness source is supplied as an immutable archive with its original 
 
 Versions, sources and component-level license locations are summarized in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). `release.json`, lock files, voice model identities and release checksums provide additional file identity. Production Android signing material remains external; only the public certificate digest is supplied.
 
-The Qwen3.5 adapter directories include the original upstream Apache 2.0 licenses with their configuration and templates. Base model and LoRA weights are supplied separately by the operator. See [adapter metadata](../ml/adapters/README.md).
+The Qwen3.5 adapter archives include the original upstream Apache 2.0 licenses with their configuration and templates. Obtain the trained LoRA weights from the project's release and the matching base weights from Qwen. See [adapter downloads](../ml/adapters/README.md).
 
 ## 中文说明
 
@@ -22,4 +22,4 @@ NexusRoom 自有源码使用 [MIT 许可证](../LICENSE)，复制或再分发时
 
 组件版本、来源与许可位置见 [第三方声明](THIRD_PARTY_NOTICES.md)。`release.json`、锁文件、语音模型清单与发布校验和提供文件身份。Android 私有签名材料不进入仓库，只保留公开证书摘要。上游许可证正文保持原文，以免翻译改变法律含义。
 
-Qwen3.5 Adapter 目录随配置和模板保留上游 Apache 2.0 许可证原文。基础模型和 LoRA 权重由部署者另行准备。详见 [Adapter 元数据](../ml/adapters/README.md)。
+Qwen3.5 Adapter 发布包随配置和模板保留上游 Apache 2.0 许可证原文。LoRA 权重可从本项目发布页获取，匹配的基础权重由 Qwen 提供。见 [Adapter 下载](../ml/adapters/README.md)。

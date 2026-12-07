@@ -1,0 +1,3 @@
+d4a9d3c1b5dcaf619465b347c1fabe5720ff3803e3c2f823fd0f3885a9114ff1  NexusRoom-Qwen3.5-4B-Full-Epoch-LoRA-v1.0.0.zip
+e35750b1f7af43b77e2f5d8a6ba51d3ced2d4cada32020d2a89cf09a0d32b99d  NexusRoom-Qwen3.5-9B-Cross-Expanded-v3-LoRA-v1.0.0.zip
+858b9aafa7f581bfa69ae94b9499268ac4a41fecbe063249f6d1a8a139f0f8aa  NexusRoom-Model-Analysis-v1.0.0.zip

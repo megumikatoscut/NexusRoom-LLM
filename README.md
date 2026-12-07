@@ -16,6 +16,10 @@ The Qwen3.5 4B and 9B fine-tuning pipeline derives tool schemas from both client
 
 Qwen3.5 4B 与 9B 的微调流程从双端实现提取工具 Schema，使用合成多轮任务训练跨设备路由、视觉输入、审批与异常恢复。仓库提供训练代码、合成数据集、Adapter 配置与回放结果。详见 [模型指南](ml/README.md) 与 [训练报告](ml/微调训练报告.md)。
 
+The v1.0.0 release also includes the two trained LoRA adapters and a downloadable analysis archive with bilingual reports, plots, CSV metrics and per-task replay results. See [model downloads](ml/adapters/README.md).
+
+v1.0.0 Release 同时提供两份已训练 LoRA Adapter，以及包含双语报告、图表、CSV 指标和逐项回放结果的分析资料包。见 [模型下载](ml/adapters/README.md)。
+
 ## Download v1.0.0 / 下载 v1.0.0
 
 | Platform / 平台 | Download / 下载 | Requirements / 要求 |

@@ -10,11 +10,12 @@ NexusRoom 对 Qwen3.5 4B 和 9B 做领域微调，使模型能为 PC、Android �
 | [`configs/`](configs/) | Pinned QLoRA recipes for 4B and 9B / 4B 与 9B 的 QLoRA 配置 |
 | [Training report / 训练报告](微调训练报告.md) | Dataset composition, checkpoints, training curves and task metrics / 数据组成、检查点、训练曲线与任务指标 |
 | [Evaluation / 评估](results/EXPERIMENT_REPORT.md) | Per-group replay metrics and raw results / 分组回放指标与原始结果 |
-| [Adapter metadata / Adapter 元数据](adapters/README.md) | PEFT configuration, chat templates, licenses and weight digests / PEFT 配置、对话模板、许可与权重摘要 |
+| [Adapter downloads / Adapter 下载](adapters/README.md) | Trained weights, compatible base models and package checksums / 训练权重、匹配的基础模型与包校验值 |
+| [Analysis archive / 分析资料包](https://github.com/megumikatoscut/NexusRoom-LLM/releases/download/v1.0.0/NexusRoom-Model-Analysis-v1.0.0.zip) | Bilingual reports, evaluation traces and training curves / 双语报告、评估轨迹与训练曲线 |
 
-Both Windows and Android packages include the offline voice models. For Qwen inference, obtain compatible base weights and train or supply the LoRA adapter on a GPU server. Adapter weight digests identify the historical experiment artifacts.
+The Windows and Android packages include the offline voice models. For Qwen inference, prepare the matching base weights on a GPU server, then supply a published LoRA adapter or train your own. The release archives include the PEFT configuration and chat template for each checkpoint. See [adapter downloads](adapters/README.md).
 
-Windows 和 Android 安装包均内置离线语音模型。运行 Qwen 推理需要在 GPU 服务器准备兼容的基础权重，并训练或提供 LoRA Adapter。Adapter 权重摘要用于识别历史实验产物。
+Windows 和 Android 安装包均内置离线语音模型。运行 Qwen 推理时，在 GPU 服务器准备匹配的基础权重，然后加载已发布的 LoRA Adapter 或自行训练。发布包附有对应检查点的 PEFT 配置与对话模板。见 [Adapter 下载](adapters/README.md)。
 
 ## Dataset / 数据集
 

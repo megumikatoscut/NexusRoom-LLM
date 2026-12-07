@@ -21,6 +21,19 @@ Get-FileHash ./NexusRoom-Windows-x64-1.0.0.exe -Algorithm SHA256
 Get-FileHash ./NexusRoom-Android-1.0.0.apk -Algorithm SHA256
 ~~~
 
+## Model assets / 模型资料
+
+| Asset / 附件 | Contents / 内容 |
+| --- | --- |
+| [Qwen3.5-4B LoRA ZIP](https://github.com/megumikatoscut/NexusRoom-LLM/releases/download/v1.0.0/NexusRoom-Qwen3.5-4B-Full-Epoch-LoRA-v1.0.0.zip) | Full-epoch step 312 weights, PEFT configuration, template and license / 完整轮次第 312 步权重、PEFT 配置、模板与许可 |
+| [Qwen3.5-9B LoRA ZIP](https://github.com/megumikatoscut/NexusRoom-LLM/releases/download/v1.0.0/NexusRoom-Qwen3.5-9B-Cross-Expanded-v3-LoRA-v1.0.0.zip) | Cross-device expanded v3 step 78 weights, PEFT configuration, template and license / 跨设备扩展 v3 第 78 步权重、PEFT 配置、模板与许可 |
+| [Model analysis ZIP / 模型分析资料包](https://github.com/megumikatoscut/NexusRoom-LLM/releases/download/v1.0.0/NexusRoom-Model-Analysis-v1.0.0.zip) | Bilingual training and evaluation reports, tool replay traces, plots and training logs / 双语训练与评估报告、工具回放轨迹、图表与训练日志 |
+| [MODEL_SHA256SUMS.txt](https://github.com/megumikatoscut/NexusRoom-LLM/releases/download/v1.0.0/MODEL_SHA256SUMS.txt) | SHA-256 values for the three model archives / 三个模型资料压缩包的 SHA-256 |
+
+Load the adapters with the corresponding Qwen base models. The [adapter guide](../../../ml/adapters/README.md) links to the official base weights and deployment instructions. A Git-tracked copy is available in the [model checksum manifest](MODEL_SHA256SUMS.txt).
+
+Adapter 需搭配对应的 Qwen 基础模型使用。[Adapter 指南](../../../ml/adapters/README.md) 提供官方基础权重链接和部署步骤。Git 中也保存了 [模型资料校验清单](MODEL_SHA256SUMS.txt)。
+
 ## What's included / 发布内容
 
 - LAN rooms, invitation and discovery, bidirectional remote control, file transfer, clipboard, and WebRTC calls and meetings. / 局域网房间、邀请与发现、双向远程控制、文件传输、剪贴板、WebRTC 通话与会议。
